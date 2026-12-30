@@ -1,5 +1,15 @@
 [
   {
+    "v": "3.5.3",
+    "date": "2026-12-30",
+    "title": "Colour thumbnails",
+    "items": [
+      "Every thumbnail now has colour, including the Comic, Music and Emulator tools.",
+      "Noob Miner, Papa's Hot Doggeria and Roblox have proper pictures.",
+      "Fixed the offline copy of 1 on 1 Tennis showing a blank page."
+    ]
+  },
+  {
     "v": "3.5.2",
     "date": "2026-12-24",
     "title": "Real thumbnails",
