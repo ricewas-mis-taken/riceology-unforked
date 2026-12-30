@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riceology Moderation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--panel:#000;--raised:#1B1B19;--line:#6C6C67;--rice:#FCFCFA;--dim:#B9B9B3;--faint:#9A9A94;--seal:#FCFCFA;--amber:#FCFCFA;--bamboo:#FCFCFA;--red:#FCFCFA;
+--display:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho","Iowan Old Style",Georgia,serif;--ui:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",system-ui,-apple-system,"Segoe UI",sans-serif;--r:3px;color-scheme:dark}
+*{box-sizing:border-box}html,body,#root{height:100%;margin:0}
+body{background:var(--ink);color:var(--rice);font:14px/1.45 var(--ui);overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px;border-radius:3px}
+h1,h2,h3{font-family:var(--display);margin:0;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:var(--r);background:#000;border:2px solid var(--rice);font-weight:700;font-size:13px;white-space:nowrap}
+.btn:hover{background:var(--rice);color:#000}.btn.amber{background:var(--amber);border-color:var(--amber);color:#000}.btn.red{border-style:dashed;border-color:var(--rice);font-weight:700}.btn.sm{padding:4px 9px;font-size:12px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.input{background:var(--ink);border:1px solid var(--line);border-radius:var(--r);padding:9px 11px;width:100%}.input:focus{outline:2px solid var(--amber);outline-offset:0;border-color:transparent}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:4px 0 8px}
+.seal{width:32px;height:32px;border-radius:3px;background:var(--amber);color:#2a1e00;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px;transform:rotate(-6deg);flex:none}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:18px}
+.badge{font-size:11px;padding:1px 7px;border-radius:3px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.a{color:var(--amber);border-color:rgba(252,252,250,.6)}.badge.sup{background:#f4c542;color:#1a1a1a;border-color:#1a1a1a;font-weight:700;margin-left:8px}
+.badge.r{color:#000;background:var(--rice);border-color:var(--rice);font-weight:700}.badge.g{color:var(--bamboo);border-color:rgba(252,252,250,.6)}
+.mut{color:var(--faint)}.dim{color:var(--dim)}
+
+.login{height:100%;display:grid;place-items:center;padding:24px;background:radial-gradient(800px 420px at 20% 0%,rgba(252,252,250,.14),transparent 60%),var(--ink)}
+.login .card{width:min(400px,100%)}.login h1{font-size:30px;margin:18px 0 4px}.login .sub{color:var(--dim);margin:0 0 20px}
+.field{margin-bottom:12px}.field label{display:block;font-size:12.5px;color:var(--dim);font-weight:600;margin-bottom:5px}
+
+.shell{height:100%;display:grid;grid-template-rows:56px minmax(0,1fr);grid-template-columns:280px minmax(0,1fr) 0}
+.shell.drawer{grid-template-columns:280px minmax(0,1fr) 360px}
+.top{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top .sp{flex:1}.top .srch{max-width:380px;flex:1}.stat{color:var(--dim);font-size:13px;white-space:nowrap}.stat b{color:var(--rice)}
+.livebtn[aria-pressed=true]{background:rgba(252,252,250,.14);border-color:var(--bamboo);color:var(--bamboo)}
+.schools{border-right:1px solid var(--line);background:var(--panel);overflow:auto;padding:10px}
+.schools h3{font-family:var(--ui);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:8px 8px 6px}
+.srow{display:block;width:100%;text-align:left;padding:10px 12px;border-radius:3px;border:1px solid transparent}.srow:hover{background:var(--raised)}
+.srow[aria-current=true]{background:var(--raised);border-color:var(--line);box-shadow:inset 3px 0 0 var(--amber)}
+.srow b{display:block;font-weight:600}.srow small{color:var(--faint)}
+.work{display:flex;flex-direction:column;min-width:0;min-height:0}
+.work > header{padding:14px 20px 0;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.work h2{font-size:22px}.tabs{display:flex;gap:2px;padding:12px 20px 0;border-bottom:1px solid var(--line)}
+.tabs button{padding:9px 14px;color:var(--dim);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}.tabs button[aria-selected=true]{color:var(--rice);border-bottom-color:var(--amber)}
+.body{flex:1;overflow:auto;min-height:0}
+.split{display:grid;grid-template-columns:300px minmax(0,1fr);height:100%}
+.chlist{border-right:1px solid var(--line);overflow:auto;padding:8px}
+.chlist h3{font-family:var(--ui);font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:12px 8px 4px}
+.crow{display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:3px}.crow:hover{background:var(--raised)}.crow[aria-current=true]{background:var(--raised);box-shadow:inset 3px 0 0 var(--amber)}
+.crow .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crow small{color:var(--faint)}
+.viewer{display:flex;flex-direction:column;min-height:0}.viewer header{padding:12px 18px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.viewer .log{flex:1;overflow:auto;padding:8px 18px 18px}
+.m{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:6px 8px;margin:0 -8px;border-radius:3px;align-items:start}.m:hover{background:rgba(255,255,255,.035)}
+.m .t{color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums;padding-top:2px;white-space:nowrap}
+.m .who{font-weight:700;cursor:pointer}.m .who:hover{text-decoration:underline}
+.m .tx{white-space:pre-wrap;overflow-wrap:anywhere}.m.del .tx{text-decoration:line-through;color:var(--faint);font-family:var(--display);font-style:italic}.m.del .tx::after{content:'  (deleted by sender or admin; kept for review)';font-family:var(--ui);font-style:normal;text-decoration:none;display:inline-block;font-size:11px}.m.sys .tx{color:var(--dim);font-style:italic}
+.m .act{display:none;gap:4px}.m:hover .act,.m:focus-within .act{display:flex}
+.rx{display:inline-flex;gap:4px;margin-right:6px;font-size:12.5px;color:var(--dim)}
+table{width:100%;border-collapse:collapse}th{position:sticky;top:0;background:var(--panel);text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:middle}tr:hover td{background:rgba(255,255,255,.025)}td .acts{display:flex;gap:6px;flex-wrap:wrap}
+.pad{padding:18px 20px}.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px 16px}.kpi b{display:block;font-family:var(--display);font-size:26px}.kpi span{color:var(--dim);font-size:12.5px}
+.code{font-family:var(--display);font-size:22px;letter-spacing:.2em;background:var(--ink);border:1px dashed var(--faint);border-radius:3px;padding:6px 14px 6px 20px;display:inline-block}
+.drawer-pane{border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:16px;display:none}.shell.drawer .drawer-pane{display:block}
+.drawer-pane h2{font-size:20px}.sec{margin:16px 0 8px;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.live{position:fixed;right:16px;bottom:16px;width:min(420px,calc(100vw - 32px));max-height:46vh;display:none;flex-direction:column;background:var(--panel);border:1px solid var(--bamboo);border-radius:3px;box-shadow:0 18px 50px rgba(0,0,0,.55);z-index:30}
+.live.on{display:flex}.live header{padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-weight:600}.live .feed{overflow:auto;padding:6px 14px 12px}
+.live .item{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.live .item small{color:var(--faint);display:block}
+.empty{display:grid;place-items:center;text-align:center;color:var(--dim);height:100%;padding:30px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--raised);border:1px solid var(--line);border-left:3px solid var(--amber);padding:10px 16px;border-radius:3px;z-index:60;max-width:92vw}
+dialog{background:var(--panel);color:var(--rice);border:1px solid var(--line);border-radius:3px;padding:20px;width:min(460px,calc(100vw - 24px))}dialog::backdrop{background:rgba(0,0,0,.7)}dialog h2{font-size:22px;margin-bottom:6px}
+td{white-space:nowrap}.tabs button{white-space:nowrap}td .acts{flex-wrap:nowrap}
+@media(max-width:1180px){.shell.drawer{grid-template-columns:minmax(0,1fr) 340px}.shell.drawer .schools{display:none}}
+@media(max-width:900px){.shell,.shell.drawer{grid-template-columns:minmax(0,1fr)}.schools{display:none}.split{grid-template-columns:1fr}.chlist{max-height:30vh;border-right:0;border-bottom:1px solid var(--line)}.drawer-pane{position:fixed;inset:56px 0 0 auto;width:min(380px,100%);z-index:25}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+"use strict";
+const SVG_TAGS = new Set(["svg", "circle", "path"]);
+const $ = (s, el = document) => el.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = SVG_TAGS.has(tag) ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (v === false || v == null) continue; if (k === "class") el.setAttribute("class", v); else if (k === "text") el.textContent = v; else if (k.startsWith("on")) el.addEventListener(k.slice(2), v); else el.setAttribute(k, v === true ? "" : v); }
+  for (const c of kids.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : document.createTextNode(c));
+  return el;
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const fmt = (t) => new Date(t).toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+const ago = (t) => { if (!t) return "never"; const s = (Date.now() - t) / 1000; return s < 60 ? "just now" : s < 3600 ? Math.floor(s / 60) + "m ago" : s < 86400 ? Math.floor(s / 3600) + "h ago" : Math.floor(s / 86400) + "d ago"; };
+let tt; function toast(m) { document.querySelectorAll(".toast").forEach((x) => x.remove()); const t = h("div", { class: "toast", role: "status", text: m }); document.body.append(t); clearTimeout(tt); tt = setTimeout(() => t.remove(), 4200); }
+
+/* ===================================================== connection */
+const M = { server: localStorage.getItem("mod_server") || "https://board.lucastang.dev", token: sessionStorage.getItem("mod_token"), ws: null, pend: new Map(), n: 0,
+  overview: null, school: null, schoolData: null, tab: "channels", ch: null, chHist: [], user: null, userData: null, live: false, liveItems: [], view: "school", results: null, audit: null, ready: false };
+const wsUrl = () => M.server.replace(/^http/, "ws").replace(/\/$/, "") + "/ws";
+function rpc(t, p = {}) {
+  return new Promise((res, rej) => {
+    if (!M.ws || M.ws.readyState !== 1) return rej({ msg: "Not connected." });
+    const id = ++M.n; M.pend.set(id, { res, rej }); M.ws.send(JSON.stringify({ t, id, ...p }));
+    setTimeout(() => { if (M.pend.has(id)) { M.pend.delete(id); rej({ msg: "Timed out." }); } }, 15000);
+  });
+}
+function connect() {
+  const ws = new WebSocket(wsUrl()); M.ws = ws;
+  ws.onopen = () => ws.send(JSON.stringify({ t: "auth", token: M.token }));
+  ws.onmessage = async (e) => {
+    const m = JSON.parse(e.data);
+    if (m.id && M.pend.has(m.id)) { const p = M.pend.get(m.id); M.pend.delete(m.id); return m.ok ? p.res(m) : p.rej(m); }
+    if (m.t === "auth") { if (!m.ok) return logout("Session expired."); M.ready = true; await refresh(); return; }
+    if (m.t === "msg") onLive(m.msg);
+    if (m.t === "report") { toast(m.kind === "admin_vote" ? `Admin vote ready to review: ${m.reason}` : `New report: ${m.reporter} reported ${m.target}`); M.newReports = (M.newReports || 0) + 1; try { renderTop(); } catch {} try { if (typeof navigator !== "undefined" && "Notification" in window && Notification.permission === "granted") new Notification("Riceology report", { body: m.reason || (m.reporter + " reported " + m.target), silent: true }); } catch {} }
+    if (m.t === "daily_cap_reached") { toast(`Daily message cap reached (${m.used}/${m.cap}). Chat is paused until ${new Date(m.resets_at).toLocaleTimeString()}.`); refresh().catch(() => {}); }
+    if (m.t === "del" && M.ch && m.ch === M.ch.id) { const x = M.chHist.find((y) => y.id === m.msg); if (x) { x.deleted = true; renderBody(); } }
+    if (m.t === "rx" && M.ch && m.ch === M.ch.id) { const x = M.chHist.find((y) => y.id === m.msg); if (x) { x.reactions = m.reactions; renderBody(); } }
+  };
+  ws.onclose = () => { M.ready = false; if (M.token) setTimeout(connect, 2000); };
+}
+async function login(server, passkey, name) {
+  const r = await fetch(server.replace(/\/$/, "") + "/api/mod-login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(name ? { name, password: passkey } : { passkey }) }).then((x) => x.json());
+  if (!r.ok) throw new Error(r.msg || "Login failed."); return r.token;
+}
+function logout(note) { M.token = null; sessionStorage.removeItem("mod_token"); try { M.ws && M.ws.close(); } catch {} render(); if (note) toast(note); }
+
+/* ===================================================== data */
+const bdgEl = (id) => (M.badges && M.badges[id]) ? h("span", { class: "badge sup", title: "Thank-you badge", text: M.badges[id] }) : null;
+async function refresh() {
+  try { M.badges = (await rpc("badges")).badges || {}; } catch (e) { M.badges = M.badges || {}; }
+  M.overview = await rpc("overview");
+  if (M.school && !M.overview.schools.some((s) => s.id === M.school)) { M.school = null; M.schoolData = null; M.ch = null; }
+  if (!M.school && M.overview.schools[0]) M.school = M.overview.schools[0].id;
+  if (M.school) await loadSchool(M.school, true);
+  render();
+}
+async function loadSchool(id, keep) {
+  M.school = id; const r = await rpc("school", { school: id }); M.schoolData = r;
+  if (!keep) { M.ch = null; M.chHist = []; M.tab = "channels"; M.view = "school"; }
+  if (M.ch) { const c = r.channels.find((x) => x.id === M.ch.id); M.ch = c || null; }
+}
+async function openChannel(c) { M.ch = c; const r = await rpc("history", { ch: c.id, limit: 200 }); M.chHist = r.messages; renderBody(); const log = $(".log"); if (log) log.scrollTop = log.scrollHeight; }
+async function openUser(id) { try { M.userData = await rpc("user", { user: id }); M.user = id; document.querySelector(".shell").classList.add("drawer"); renderDrawer(); } catch (e) { toast(e.msg); } }
+function onLive(msg) {
+  if (M.ch && msg.ch === M.ch.id && !M.chHist.some((x) => x.id === msg.id)) { M.chHist.push(msg); renderBody(); const log = $(".log"); if (log) log.scrollTop = log.scrollHeight; }
+  if (M.live) { M.liveItems.unshift(msg); M.liveItems = M.liveItems.slice(0, 80); renderLive(); }
+}
+const act = (label, fn, ok) => async () => { try { await fn(); if (ok) toast(ok); await refresh(); if (M.user) await openUser(M.user); if (M.ch) await openChannel(M.ch); } catch (e) { toast(e.msg || "Failed."); } };
+const confirmed = (msg, fn) => () => (confirm(msg) ? fn() : null);
+
+/* ===================================================== views */
+const root = $("#root");
+function render() { document.querySelectorAll("dialog").forEach((d) => d.remove()); if (!M.token) return renderLogin(); if (!M.overview) { root.replaceChildren(h("div", { class: "login" }, h("div", { class: "brand" }, h("div", { class: "seal", text: "M" }), "Connecting…"))); return; } renderShell(); }
+function renderLogin() {
+  const nm = h("input", { class: "input", "aria-label": "Admin username (optional)", autocomplete: "username", spellcheck: false, placeholder: "Admin username (leave empty to use the passkey)" });
+  const srv = h("input", { class: "input", value: M.server, "aria-label": "Chat server URL", spellcheck: false }), pk = h("input", { class: "input", type: "password", "aria-label": "Moderator passkey", autocomplete: "current-password" }), err = h("div", { class: "err", role: "alert" });
+  const go = async (e) => {
+    e.preventDefault(); err.textContent = ""; const server = srv.value.trim().replace(/\/$/, "");
+    try { M.token = await login(server, pk.value, nm.value.trim()); M.server = server; localStorage.setItem("mod_server", server); sessionStorage.setItem("mod_token", M.token); M.overview = null; render(); connect(); }
+    catch (x) { err.textContent = x.message === "Failed to fetch" ? "Couldn't reach that server." : x.message; }
+  };
+  root.replaceChildren(h("div", { class: "login" }, h("form", { class: "card", onsubmit: go }, h("div", { class: "brand" }, h("div", { class: "seal", text: "M" }), "Riceology Moderation"),
+    h("h1", { text: "Moderator sign-in" }), h("p", { class: "sub", text: "Full read access to every school, class and direct message. Every action is logged." }),
+    h("div", { class: "field" }, h("label", { text: "Chat server" }), srv), h("div", { class: "field" }, h("label", { text: "Admin username" }), nm), h("div", { class: "field" }, h("label", { text: "Password or passkey" }), pk), err,
+    h("button", { class: "btn amber", style: "width:100%;justify-content:center", type: "submit", text: "Sign in" }))));
+  pk.focus();
+}
+function renderShell() {
+  const o = M.overview;
+  const q = h("input", { class: "input srch", placeholder: "Search users and messages…", "aria-label": "Search", id: "q", onkeydown: async (e) => { if (e.key === "Enter") { try { M.results = await rpc("search", { q: e.target.value }); M.view = "search"; renderBody(); renderTop(); } catch (x) { toast(x.msg); } } } });
+  root.replaceChildren(h("div", { class: "shell" + (M.user ? " drawer" : "") },
+    h("div", { class: "top", id: "top" }), h("aside", { class: "schools", id: "schools", "aria-label": "Schools" }), h("main", { class: "work", id: "work" }), h("aside", { class: "drawer-pane", id: "drawer", "aria-label": "User details" }), h("div", { class: "live" + (M.live ? " on" : ""), id: "live", role: "log", "aria-label": "Live message feed" })));
+  renderTop(q); renderSchools(); renderWork(); renderDrawer(); renderLive();
+}
+function renderTop(q) {
+  const o = M.overview, top = $("#top"); if (!top) return;
+  const search = q || $("#q") || h("input", { class: "input srch", id: "q" });
+  top.replaceChildren(h("div", { class: "brand" }, h("div", { class: "seal", text: "M" }), "Moderation"), search, h("div", { class: "sp" }),
+    h("span", { class: "stat" }, h("b", { text: o.users }), " users · ", h("b", { text: o.online }), " online", o.daily ? [" · ", h("b", { text: `${o.daily.used}/${o.daily.cap}`, title: "Messages today (UTC) / daily cap. Resets " + new Date(o.daily.resets_at).toLocaleTimeString() }), " msgs today"] : null),
+    h("button", { class: "btn livebtn", "aria-pressed": M.live, onclick: async () => { M.live = !M.live; try { await rpc("live", { on: M.live }); } catch {} $("#live").classList.toggle("on", M.live); renderTop(); renderLive(); }, text: M.live ? "● Live feed on" : "○ Live feed" }),
+    h("button", { class: "btn", onclick: openReports, text: M.newReports ? `Reports (${M.newReports} new)` : "Reports" }), h("button", { class: "btn", onclick: openAccounts, text: "Accounts" }), h("button", { class: "btn", onclick: downloadBackup, title: "Save a copy of the whole chat database to this computer", text: "Backup" }), h("button", { class: "btn", onclick: openAudit, text: "Audit log" }), h("button", { class: "btn", onclick: () => logout(), text: "Sign out" }));
+}
+function renderSchools() {
+  const el = $("#schools"), o = M.overview; if (!el) return;
+  el.replaceChildren(h("h3", { text: `Schools — ${o.schools.length}` }), ...(o.schools.length ? o.schools.map((s) => h("button", { class: "srow", "aria-current": s.id === M.school, onclick: async () => { await loadSchool(s.id); M.view = "school"; render(); } },
+    h("b", { text: s.name }), h("small", { text: `${s.members} members · ${s.classes} classes · ${s.dms} DMs · ${s.messages} msgs` }))) : [h("div", { class: "mut", style: "padding:12px", text: "No schools yet." })]));
+}
+function renderWork() {
+  const w = $("#work"), d = M.schoolData; if (!w) return;
+  if (!d) { w.replaceChildren(h("div", { class: "empty" }, h("div", null, h("h2", { text: "No schools yet" }), h("p", { class: "dim", text: "Schools appear here as students create them." })))); return; }
+  const tabs = ["channels", "members", "bans", "settings"];
+  w.replaceChildren(
+    h("header", null, h("h2", { text: d.school.name }), h("span", { class: "badge a", text: "admin: " + d.school.admin }), h("span", { class: "badge", text: "code " + d.school.code })),
+    h("div", { class: "tabs", role: "tablist" }, ...tabs.map((t) => h("button", { role: "tab", "aria-selected": M.view === "school" && M.tab === t, onclick: () => { M.view = "school"; M.tab = t; renderWork(); }, text: t[0].toUpperCase() + t.slice(1) + (t === "members" ? ` (${d.members.length})` : t === "bans" ? ` (${d.bans.length})` : "") }))),
+    h("div", { class: "body", id: "body" }));
+  renderBody();
+}
+function renderBody() {
+  const body = $("#body"), d = M.schoolData; if (!body || !d) return;
+  if (M.view === "search") return renderSearch(body);
+  if (M.view === "audit") return;
+  if (M.tab === "channels") {
+    const grp = (kind, title) => { const cs = d.channels.filter((c) => c.kind === kind); return cs.length ? [h("h3", { text: title }), ...cs.map((c) => h("button", { class: "crow", "aria-current": !!(M.ch && M.ch.id === c.id), onclick: () => openChannel(c) }, h("span", { class: "n", text: (kind === "dm" ? "@ " : kind === "class" ? "◆ " : "# ") + (kind === "main" ? "Everyone" : c.name) }), h("small", { text: c.messages }) ))] : []; };
+    const viewer = !M.ch ? h("div", { class: "empty" }, h("div", null, h("h2", { text: "Pick a channel" }), h("p", { class: "dim", text: "Read any conversation, including DMs." }))) :
+      h("div", { class: "viewer" }, h("header", null, h("h3", { text: (M.ch.kind === "dm" ? "DM: " : M.ch.kind === "class" ? "Class: " : "") + (M.ch.kind === "main" ? "Everyone" : M.ch.name) }), M.ch.people ? h("span", { class: "badge", text: M.ch.people.join(", ") }) : null, h("span", { class: "mut", text: `${M.chHist.length} shown · last ${ago(M.ch.last)}` })),
+        h("div", { class: "log" }, ...(M.chHist.length ? M.chHist.map(msgRow) : [h("div", { class: "mut", style: "padding:20px", text: "No messages." })])));
+    body.replaceChildren(h("div", { class: "split" }, h("div", { class: "chlist" }, ...grp("main", "Main"), ...grp("class", "Classes"), ...grp("dm", "Direct messages")), viewer));
+  } else if (M.tab === "members") {
+    body.replaceChildren(h("table", null, h("thead", null, h("tr", null, ...["Member", "Status", "Joined", "Actions"].map((x) => h("th", { text: x })))),
+      h("tbody", null, ...d.members.map((m) => h("tr", null,
+        h("td", null, h("button", { class: "who", style: "font-weight:700", onclick: () => openUser(m.id), text: m.name }), bdgEl(m.id)),
+        h("td", null, h("div", { class: "row" }, m.online ? h("span", { class: "badge g", text: "online" }) : h("span", { class: "badge", text: "offline" }), m.admin ? h("span", { class: "badge a", text: "admin" }) : null, m.muted_until > Date.now() ? h("span", { class: "badge r", text: "muted " + Math.ceil((m.muted_until - Date.now()) / 60000) + "m" }) : null, m.banned ? h("span", { class: "badge r", text: "globally banned" }) : null)),
+        h("td", { class: "mut", text: fmt(m.joined) }),
+        h("td", null, h("div", { class: "acts" }, ...userActions(d.school.id, m))))))));
+  } else if (M.tab === "bans") {
+    body.replaceChildren(d.bans.length ? h("table", null, h("thead", null, h("tr", null, ...["User", "Reason", "By", "When", ""].map((x) => h("th", { text: x })))), h("tbody", null, ...d.bans.map((b) => h("tr", null, h("td", { text: b.name }), h("td", { class: "dim", text: b.reason || "—" }), h("td", { class: "dim", text: b.by }), h("td", { class: "mut", text: fmt(b.ts) }), h("td", null, h("button", { class: "btn sm", onclick: act("unban", () => rpc("unban", { school: d.school.id, user: b.id }), "Unbanned."), text: "Unban" })))))) : h("div", { class: "empty", text: "No school bans." }));
+  } else if (M.tab === "settings") {
+    const o = M.overview.schools.find((s) => s.id === d.school.id) || {}; const sel = h("select", { class: "input", style: "max-width:260px", "aria-label": "New admin" }, ...d.members.map((m) => h("option", { value: m.id, text: m.name + (m.admin ? " (current)" : "") })));
+    body.replaceChildren(h("div", { class: "pad" },
+      h("div", { class: "cards" }, h("div", { class: "kpi" }, h("b", { text: d.members.length }), h("span", { text: "members" })), h("div", { class: "kpi" }, h("b", { text: o.classes ?? 0 }), h("span", { text: "classes" })), h("div", { class: "kpi" }, h("b", { text: o.dms ?? 0 }), h("span", { text: "DM threads" })), h("div", { class: "kpi" }, h("b", { text: o.messages ?? 0 }), h("span", { text: "messages" }))),
+      h("div", { class: "sec", text: "Join code" }), h("div", { class: "row" }, h("span", { class: "code", text: d.school.code }), h("button", { class: "btn", onclick: confirmed("Rotate this school's join code? The old code stops working.", act("rotate", () => rpc("rotate_code", { school: d.school.id }), "Code rotated."), "Code rotated."), text: "Rotate code" })),
+      h("div", { class: "sec", text: "Change admin" }), h("div", { class: "row" }, sel, h("button", { class: "btn", onclick: confirmed("Make this person the school admin?", act("admin", () => rpc("set_admin", { school: d.school.id, user: +sel.value }), "Admin changed.")), text: "Set admin" })),
+      h("div", { class: "sec", text: "Danger zone" }), h("button", { class: "btn red", onclick: () => openDeleteSchool(d.school), text: "Delete this school…" })));
+  }
+}
+const msgRow = (m) => h("div", { class: "m" + (m.deleted ? " del" : "") + (m.system ? " sys" : "") },
+  h("span", { class: "t", title: fmt(m.ts), text: new Date(m.ts).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) }),
+  h("div", null, m.system ? h("div", { class: "tx", text: m.body }) : [h("button", { class: "who", onclick: () => openUser(m.uid), text: m.name }), bdgEl(m.uid), m.deleted ? h("span", { class: "badge r", style: "margin-left:8px", text: "deleted" }) : null, h("div", { class: "tx", text: m.body ?? "" }),
+    Object.keys(m.reactions || {}).length ? h("div", null, ...Object.entries(m.reactions).map(([e, n]) => h("span", { class: "rx", title: n.join(", "), text: `${e} ${n.length}` }))) : null]),
+  m.system ? h("span") : h("div", { class: "act" }, m.deleted ? h("button", { class: "btn sm", onclick: act("restore", () => rpc("restore_message", { msg: m.id }), "Restored."), text: "Restore" }) : h("button", { class: "btn sm red", "aria-label": "Delete message", onclick: act("del", () => rpc("delete_message", { msg: m.id }), "Deleted."), text: "Delete" })));
+function userActions(school, m) {
+  const muted = m.muted_until > Date.now(), mk = (label, onclick, cls = "") => h("button", { class: "btn sm " + cls, onclick, text: label });
+  return [
+    muted ? mk("Unmute", act("unmute", () => rpc("unmute", { school, user: m.id }), "Unmuted.")) : h("select", { class: "input", style: "width:auto;padding:4px 8px;font-size:12px", "aria-label": "Mute " + m.name, onchange: (e) => { const v = +e.target.value; e.target.value = ""; if (v) act("mute", () => rpc("mute", { school, user: m.id, minutes: v }), "Muted.")(); } },
+      h("option", { value: "", text: "Mute…" }), ...[[10, "10 minutes"], [60, "1 hour"], [1440, "1 day"], [10080, "7 days"]].map(([v, l]) => h("option", { value: v, text: l }))),
+    mk("Kick", confirmed(`Kick ${m.name} from this school?`, act("kick", () => rpc("kick", { school, user: m.id }), "Kicked.")), "red"),
+    mk("Ban", confirmed(`Ban ${m.name} from this school?`, act("ban", () => rpc("ban", { school, user: m.id }), "Banned.")), "red"),
+    m.banned ? mk("Lift global ban", act("gub", () => rpc("global_unban", { user: m.id }), "Global ban lifted.")) : mk("Global ban", confirmed(`Globally ban ${m.name}? They are signed out everywhere and cannot log in.`, act("gb", () => rpc("global_ban", { user: m.id }), "Globally banned.")), "red"),
+  ];
+}
+function renderSearch(body) {
+  const r = M.results; if (!r) return;
+  body.replaceChildren(h("div", { class: "pad" },
+    h("div", { class: "sec", text: `Users (${r.users.length})` }), ...(r.users.length ? r.users.map((u) => h("div", { class: "row", style: "margin:6px 0" }, h("button", { class: "who", style: "font-weight:700", onclick: () => openUser(u.id), text: u.name }), bdgEl(u.id), u.banned ? h("span", { class: "badge r", text: "banned" }) : null)) : [h("div", { class: "mut", text: "No matching users." })]),
+    h("div", { class: "sec", text: `Messages (${r.messages.length})` }), ...(r.messages.length ? r.messages.map((m) => h("div", { class: "m", style: "grid-template-columns:minmax(0,1fr) auto" }, h("div", null, h("div", { class: "mut", text: `${m.school} · ${m.kind === "dm" ? "DM" : m.channel} · ${fmt(m.ts)}` }), h("button", { class: "who", onclick: () => openUser(m.uid), text: m.name }), h("div", { class: "tx", text: m.body })), h("div", { class: "act", style: "display:flex" }, h("button", { class: "btn sm red", onclick: act("del", () => rpc("delete_message", { msg: m.id }), "Deleted."), text: "Delete" })))) : [h("div", { class: "mut", text: "No matching messages." })])));
+}
+function renderDrawer() {
+  const dr = $("#drawer"); if (!dr) return; const d = M.userData; if (!d) { dr.replaceChildren(); return; }
+  dr.replaceChildren(h("div", { class: "row", style: "justify-content:space-between" }, h("h2", null, h("span", { text: d.user.name }), bdgEl(d.user.id)), h("button", { class: "btn sm", "aria-label": "Close", onclick: () => { M.user = null; M.userData = null; $(".shell").classList.remove("drawer"); renderDrawer(); }, text: "✕" })),
+    h("div", { class: "row", style: "margin-top:6px" }, d.user.banned ? h("span", { class: "badge r", text: "globally banned" }) : h("span", { class: "badge g", text: "active" }), h("span", { class: "mut", text: "joined " + fmt(d.user.created) })),
+    h("div", { class: "sec", text: "Badge" }), (() => { const inp = h("input", { value: d.user.badge || "", maxlength: 20, placeholder: "e.g. Bug hunter", style: "flex:1" }); return h("div", { class: "row" }, inp, h("button", { class: "btn sm", onclick: act("badge", () => rpc("set_badge", { user: d.user.id, label: inp.value }), "Badge saved."), text: "Save" }), h("button", { class: "btn sm", onclick: act("badge", () => rpc("set_badge", { user: d.user.id, label: "" }), "Badge removed."), text: "Remove" })); })(),
+    h("div", { class: "sec", text: "Schools" }), ...(d.schools.length ? d.schools.map((s) => h("div", { style: "margin-bottom:12px" }, h("div", { class: "row" }, h("b", { text: s.name }), s.admin ? h("span", { class: "badge a", text: "admin" }) : null, s.muted_until > Date.now() ? h("span", { class: "badge r", text: "muted" }) : null),
+      h("div", { class: "row", style: "margin-top:6px" }, ...userActions(s.id, { id: d.user.id, name: d.user.name, muted_until: s.muted_until, banned: d.user.banned })))) : [h("div", { class: "mut", text: "Not in any school." })]),
+    h("div", { class: "sec", text: "Recent messages" }), ...(d.messages.length ? d.messages.slice(0, 40).map((m) => h("div", { style: "padding:7px 0;border-bottom:1px solid var(--line)" }, h("div", { class: "mut", style: "font-size:12px", text: `${m.school} · ${m.kind === "dm" ? "DM" : m.channel} · ${fmt(m.ts)}${m.deleted ? " · deleted" : ""}` }), h("div", { style: m.deleted ? "text-decoration:line-through;color:var(--faint)" : "", text: m.body }))) : [h("div", { class: "mut", text: "No messages." })]));
+}
+function renderLive() {
+  const el = $("#live"); if (!el) return; el.classList.toggle("on", M.live);
+  el.replaceChildren(h("header", null, h("span", { text: "Live feed — all schools" }), h("button", { class: "btn sm", onclick: () => { M.liveItems = []; renderLive(); }, text: "Clear" })),
+    h("div", { class: "feed" }, ...(M.liveItems.length ? M.liveItems.map((m) => h("div", { class: "item" }, h("small", { text: `${m.system ? "system" : m.name} · ${fmt(m.ts)}` }), m.system ? h("i", { text: m.body }) : m.body, !m.system ? h("div", null, h("button", { class: "btn sm red", style: "margin-top:4px", onclick: act("del", () => rpc("delete_message", { msg: m.id }), "Deleted."), text: "Delete" })) : null)) : [h("div", { class: "mut", style: "padding:12px 0", text: "Waiting for messages…" })])));
+}
+async function openReports() {
+  try {
+    M.newReports = 0; renderTop();
+    try { if ("Notification" in window && Notification.permission === "default") Notification.requestPermission(); } catch {}
+    const r = await rpc("reports", { status: "open" });
+    const d = h("dialog", { style: "width:min(760px,calc(100vw - 24px))" }, h("h2", { text: "Reports and admin votes" }));
+    const list = h("div", { style: "max-height:60vh;overflow:auto;margin:12px 0" });
+    if (!r.reports.length) list.append(h("p", { class: "dim", text: "Nothing waiting. New reports show up here and as a toast." }));
+    for (const x of r.reports) {
+      const isVote = x.kind === "admin_vote";
+      const row = h("div", { style: "padding:10px 0;border-bottom:1px solid var(--line)" },
+        h("div", { style: "font-weight:600", text: isVote ? `Admin vote: ${x.target} (${x.school})` : `${x.reporter} reported ${x.target} (${x.school})` }),
+        h("div", { class: "dim", text: (x.reason || "No reason given.") + "  " + fmt(x.ts) }),
+        h("div", { class: "row", style: "margin-top:8px;gap:8px" },
+          isVote ? h("button", { class: "btn sm", onclick: async () => { try { await rpc("set_admin", { school: x.school_id, user: x.target_id }); toast("Admin changed."); row.remove(); refresh().catch(() => {}); } catch (e) { toast(e.msg); } }, text: "Make admin" }) : h("button", { class: "btn sm", onclick: () => { d.close(); openUser(x.target_id); }, text: "Open user" }),
+          h("button", { class: "btn sm", onclick: async () => { try { await rpc("resolve_report", { report: x.id }); row.remove(); } catch (e) { toast(e.msg); } }, text: isVote ? "Dismiss" : "Mark handled" })));
+      list.append(row);
+    }
+    d.append(list, h("div", { class: "row", style: "justify-content:flex-end" }, h("button", { class: "btn", onclick: () => d.close(), text: "Close" })));
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+  } catch (e) { toast(e.msg); }
+}
+// Pulls every table from the server and saves one JSON file. Keep it private: it holds every message, including DMs, and password hashes.
+// Accounts: roles (user / barley / admin), password resets, bans, and a one-glance count that must add up.
+async function acct(path, body) { const r = await fetch(M.server + "/api/" + path, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token: M.token, ...body }) }).then((x) => x.json()); if (!r.ok) throw { msg: r.msg || "Failed." }; return r; }
+async function openAccounts() {
+  try {
+    const [sum, list] = await Promise.all([acct("admin-summary"), acct("admin-accounts")]);
+    const d = h("dialog", { style: "width:min(900px,calc(100vw - 24px))" }, h("h2", { text: "Accounts" }));
+    d.append(h("p", { class: "dim", text: `${sum.total} accounts (${sum.byRole.map((x) => x.n + " " + x.role).join(", ")}) · ${sum.active7} active this week · ${sum.active30} this month · ${sum.discordLinked} with Discord · ${sum.withSaves} with saves · ${sum.banned} banned · ${sum.deleted} deleted · ` + (sum.sumCheck ? "counts add up" : "COUNTS DO NOT ADD UP") }));
+    const q = h("input", { class: "input", placeholder: "Filter by name…", "aria-label": "Filter accounts" });
+    const box = h("div", { style: "max-height:56vh;overflow:auto;margin:10px 0" });
+    const draw = () => {
+      const f = q.value.trim().toLowerCase();
+      box.replaceChildren(...list.accounts.filter((a) => !f || a.name.toLowerCase().includes(f)).map((a) => {
+        const sel = h("select", { class: "input", style: "width:auto", "aria-label": "Role of " + a.name, onchange: async () => { try { await acct("admin-set-role", { name: a.name, role: sel.value }); toast(a.name + " is now " + sel.value + "."); } catch (e) { toast(e.msg); sel.value = a.role; } } }, ...["user", "barley", "admin"].map((r) => h("option", { value: r, text: r, selected: r === (a.role || "user") })));
+        return h("div", { class: "row", style: "gap:8px;padding:6px 0;border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap" },
+          h("b", { style: "min-width:140px", text: a.name }), sel, h("span", { class: "dim", text: (a.discord ? "Discord: " + a.discord + " · " : "") + new Date(a.created).toLocaleDateString() + (a.last_seen ? " · seen " + new Date(a.last_seen).toLocaleDateString() : "") + (a.saves ? " · " + a.saves + " saves" : "") + (a.banned ? " · BANNED" : "") }), h("span", { style: "flex:1" }),
+          h("button", { class: "btn sm", text: "Reset password", onclick: async () => { const pw = prompt("New password for " + a.name + " (6+ characters):"); if (!pw) return; try { await acct("admin-reset-password", { name: a.name, password: pw }); toast("Password reset. They are signed out everywhere."); } catch (e) { toast(e.msg); } } }),
+          h("button", { class: "btn sm" + (a.banned ? "" : " red"), text: a.banned ? "Unban" : "Ban", onclick: async () => { try { await acct("admin-ban", { name: a.name, banned: !a.banned }); a.banned = a.banned ? 0 : 1; toast(a.name + (a.banned ? " banned." : " unbanned.")); draw(); } catch (e) { toast(e.msg); } } }));
+      }));
+    };
+    q.oninput = draw; d.append(q, box, h("div", { class: "row", style: "justify-content:flex-end" }, h("button", { class: "btn", onclick: () => d.close(), text: "Close" })));
+    document.body.append(d); d.showModal(); draw();
+  } catch (e) { toast(e.msg || "Couldn't load accounts."); }
+}
+async function downloadBackup() {
+  try {
+    toast("Making backup\u2026");
+    const t = await rpc("backup_tables"), out = { made: new Date(t.at).toISOString(), server: M.server, tables: {} };
+    for (const tb of t.tables) { const rows = []; for (let off = 0; off < tb.rows || off === 0; off += 1000) { const r = await rpc("backup_rows", { table: tb.name, offset: off }); rows.push(...r.rows); if (r.rows.length < 1000) break; } out.tables[tb.name] = rows; }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: "application/json" })); a.download = "riceology-chat-backup-" + out.made.slice(0, 10) + ".json"; document.body.append(a); a.click(); a.remove();
+    toast(`Backup saved: ${t.tables.reduce((n, x) => n + x.rows, 0)} rows in ${t.tables.length} tables. Keep the file private.`);
+  } catch (e) { toast(e.msg || "Backup failed."); }
+}
+async function openAudit() {
+  try { const r = await rpc("audit_log", { limit: 150 });
+    const d = h("dialog", { style: "width:min(720px,calc(100vw - 24px))" }, h("h2", { text: "Audit log" }), h("div", { style: "max-height:60vh;overflow:auto;margin:12px 0" }, h("table", null, h("thead", null, h("tr", null, ...["When", "Who", "Action", "Detail"].map((x) => h("th", { text: x })))), h("tbody", null, ...r.log.map((l) => h("tr", null, h("td", { class: "mut", text: fmt(l.ts) }), h("td", { text: l.actor }), h("td", null, h("span", { class: "badge a", text: l.action })), h("td", { class: "dim", text: l.detail })))))), h("div", { class: "row", style: "justify-content:flex-end" }, h("button", { class: "btn", onclick: () => d.close(), text: "Close" })));
+    document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove());
+  } catch (e) { toast(e.msg); }
+}
+function openDeleteSchool(s) {
+  const input = h("input", { class: "input", placeholder: s.name, "aria-label": "Type the school name to confirm" }), err = h("div", { class: "err", role: "alert" });
+  const d = h("dialog", null, h("h2", { text: "Delete " + s.name + "?" }), h("p", { class: "dim", text: "This permanently deletes the school, every class, every DM and all messages. It can't be undone. Type the school's exact name to confirm." }), input, err,
+    h("div", { class: "row", style: "justify-content:flex-end" }, h("button", { class: "btn", onclick: () => d.close(), text: "Cancel" }), h("button", { class: "btn red", onclick: async () => { try { await rpc("delete_school", { school: s.id, confirm: input.value }); d.close(); toast("School deleted."); M.school = null; M.schoolData = null; M.ch = null; await refresh(); } catch (e) { err.textContent = e.msg; } }, text: "Delete forever" })));
+  document.body.append(d); d.showModal(); d.addEventListener("close", () => d.remove()); input.focus();
+}
+setInterval(() => { if (M.ready && M.token) refresh().catch(() => {}); }, 45000);
+render(); if (M.token) connect();
+</script>
+</body>
+</html>

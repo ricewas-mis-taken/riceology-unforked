@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riceology Ultimate</title>
+<meta name="description" content="Riceology Ultimate: a games library that also works offline from a folder on your device, with accounts, cloud saves and school chat.">
+<link rel="icon" href="../favicon.ico">
+<style>
+:root{--paper:#fcfcfa;--ink:#111;--smoke:#55554f;--mist:#ecece6;--display:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--body:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+.mast{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.mast svg{display:block;width:100%;height:150px}
+.mast .t{position:absolute;inset:0 0 auto 0;padding:1.6rem 1.5rem 0}
+.in{max-width:1000px;margin:0 auto}
+.mast h1{margin:0;font:800 clamp(2rem,6vw,3.4rem)/1 var(--display)}.mast p{margin:.4rem 0 0;color:#d8d8d2;max-width:34rem}
+.mast .terr{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.4s ease forwards;animation-delay:calc(var(--i)*.35s)}
+@keyframes draw{to{stroke-dashoffset:0}}@media(prefers-reduced-motion:reduce){.mast .terr{animation:none;stroke-dashoffset:0}}
+nav.bar{border-bottom:3px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:5}
+nav.bar .in{display:flex;gap:.5rem;align-items:center;padding:.6rem 1.2rem;flex-wrap:wrap}
+nav.bar a.nl{font:700 .95rem var(--display);text-decoration:none;padding:.3rem .5rem}nav.bar a.nl:hover{text-decoration:underline}
+nav.bar .sp{flex:1}
+.btn{display:inline-block;font:700 .98rem var(--display);border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:.55rem 1rem;border-radius:0;cursor:pointer;text-decoration:none}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}.btn.solid{background:var(--ink);color:var(--paper)}
+main{max-width:1000px;margin:0 auto;padding:2.2rem 1.2rem 4rem}
+h2{font:800 1.7rem var(--display);margin:2.6rem 0 .6rem;padding-top:.4rem}h2:first-child{margin-top:0}
+.lead{font-size:1.2rem;max-width:40rem}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap;margin:1.2rem 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.card{border:3px solid var(--ink);padding:1rem 1.1rem;background:var(--paper)}.card h3{margin:0 0 .3rem;font:800 1.1rem var(--display)}.card p{margin:.2rem 0 0;color:var(--smoke)}
+ul.tick{list-style:none;padding:0;margin:.4rem 0}ul.tick li{padding:.18rem 0 .18rem 1.5rem;position:relative}ul.tick li:before{content:"\2713";position:absolute;left:0;font-weight:800}
+table{border-collapse:collapse;width:100%;margin:.6rem 0}th,td{border:2px solid var(--ink);padding:.5rem .7rem;text-align:left;vertical-align:top}th{background:var(--ink);color:var(--paper);font-family:var(--display)}
+.rel{border:3px solid var(--ink);padding:1rem 1.2rem;margin:0 0 1rem}.rel h3{margin:0;font:800 1.15rem var(--display)}.rel .d{color:var(--smoke);font-size:.9rem}.rel ul{margin:.5rem 0 0;padding-left:1.2rem}.rel li{margin:.2rem 0}
+.chip{display:inline-block;border:2px solid var(--ink);padding:0 .45rem;font:800 .78rem var(--display);text-transform:uppercase;letter-spacing:.04em;margin-left:.4rem}
+footer{border-top:3px solid var(--ink);padding:1.4rem 1.2rem 3rem;color:var(--smoke);font-size:.92rem}footer .in{display:flex;gap:1.2rem;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header class="mast">
+<svg viewBox="0 0 1800 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+<circle cx="1480" cy="46" r="24" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+<g fill="none" stroke="var(--paper)" stroke-width="2.5" stroke-linecap="round">
+<path class="terr" style="--i:0" d="M0 136q90 -14 180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0t180 0"/>
+<path class="terr" style="--i:1" d="M0 116q120 -12 240 0t240 0t240 0t240 0t240 0t240 0t240 0t240 0"/>
+<path class="terr" style="--i:2" d="M0 96q150 -10 300 0t300 0t300 0t300 0t300 0t300 0"/></g></svg>
+<div class="t"><div class="in"><h1>Riceology Ultimate</h1><p>Games that keep working when the Wi-Fi doesn't.</p></div></div>
+</header>
+<nav class="bar"><div class="in">
+<a class="nl" href="#features">Features</a><a class="nl" href="#plans">Plans</a><a class="nl" href="#new">What's new</a><a class="nl" href="#about">About</a><span class="sp"></span>
+<button class="btn" id="signin" type="button">Sign in</button><button class="btn solid" id="account" type="button" hidden>Account</button>
+</div></nav>
+<main>
+<h2 id="start">Pick a game. It just runs.</h2>
+<p class="lead">Riceology is a library of more than 280 games you can play in the browser, plus a copy that lives in a folder on your device and works with no connection at all. Make an account and your progress follows you.</p>
+<div class="cta"><a class="btn solid" href="play.html">Play now</a><button class="btn" id="signup" type="button">Create an account</button></div>
+
+<h2 id="features">What you get</h2>
+<div class="grid">
+<div class="card"><h3>Offline copy</h3><p>Choose your games in the Game picker and download one folder. Put it in Google Drive or the Files app and open it any time, with or without internet.</p></div>
+<div class="card"><h3>Saves that stay</h3><p>Progress is stored on your device. Back it up to your account and restore it on any other device.</p></div>
+<div class="card"><h3>School chat</h3><p>Chat with your class. It uses the same account as the launcher, with moderators and clear rules.</p></div>
+<div class="card"><h3>Emulator</h3><p>Play Game Boy, Game Boy Advance, NES, Super Nintendo, Genesis and Nintendo 64 files you own, plus a free homebrew shelf.</p></div>
+<div class="card"><h3>Music player and reader</h3><p>Play any audio or video file. Read comics, books, PDFs and text, even offline.</p></div>
+<div class="card"><h3>Kept up to date</h3><p>Each release lists what changed. Offline copies tell you when a newer version is available.</p></div>
+</div>
+
+<h2 id="plans">Accounts and plans</h2>
+<table>
+<tr><th></th><th>Member (free)</th><th>Barley</th></tr>
+<tr><td>Play online</td><td>Every game</td><td>Every game</td></tr>
+<tr><td>Offline download size</td><td>Up to 300 MB at a time, 1 GB a day</td><td>No limit</td></tr>
+<tr><td>Save backups</td><td>200 MB</td><td>2 GB</td></tr>
+<tr><td>Chat</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Discord link</td><td>Yes</td><td>Yes</td></tr>
+</table>
+<p>Barley is the supporter tier. It is given by the owner for now; ask in the Discord server. Large games such as Cuphead or Inscryption are over the free limit, so they need Barley to download.</p>
+<ul class="tick"><li>Change your username or password any time.</li><li>Link your Discord name so your backups also appear in the Riceology server.</li><li>Delete your account whenever you like; your saved backups go with it.</li></ul>
+
+<h2 id="new">What's new</h2>
+<div id="changelog"><p>Loading…</p></div>
+
+<h2 id="about">About</h2>
+<p>Riceology is made by one person, Lucas Tang, and runs on free-tier hosting. It has no ads. Riceology counts anonymous opens (what was opened, plus a random code kept in your browser) so the project can see how many people use it. It never sees your IP address or anything you type. You can switch it off in the launcher's About panel.</p>
+<p>The emulator uses <a href="https://emulatorjs.org" rel="noopener">EmulatorJS</a> (GPL-3.0). Games belong to their makers.</p>
+</main>
+<footer><div class="in"><span>© Riceology</span><a href="play.html">Launcher</a><a href="classic.html">Classic game list</a><a href="#new">Changelog</a><a href="https://board.lucastang.dev/support.html" rel="noopener">Support</a></div></footer>
+<script>
+/*ACCT*/
+(function(){
+var CHAT="https://board.lucastang.dev/",ALT="https://riceology-chat.lucastang.workers.dev/";
+RiceAcct.init({chat:CHAT,alt:ALT,adminUrl:CHAT+"mod.html"});
+var $=function(i){return document.getElementById(i)};
+function paint(){var on=RiceAcct.signedIn();$("signin").hidden=on;$("signup").hidden=on;$("account").hidden=!on;if(on)$("account").textContent=RiceAcct.session().name}
+RiceAcct.onChange(paint);paint();if(RiceAcct.signedIn())RiceAcct.refresh();
+$("signin").onclick=function(){RiceAcct.openSignIn()};
+$("signup").onclick=function(){RiceAcct.openSignIn()};
+$("account").onclick=function(){RiceAcct.openPanel()};
+var FALLBACK=/*CHANGELOG*/[];
+function render(list){var box=$("changelog");box.textContent="";list.forEach(function(e){var d=document.createElement("div");d.className="rel";var h=document.createElement("h3");h.textContent="Version "+e.v;var c=document.createElement("span");c.className="chip";c.textContent=e.title;h.appendChild(c);var dt=document.createElement("div");dt.className="d";dt.textContent=e.date;var ul=document.createElement("ul");e.items.forEach(function(t){var li=document.createElement("li");li.textContent=t;ul.appendChild(li)});d.appendChild(h);d.appendChild(dt);d.appendChild(ul);box.appendChild(d)})}
+render(FALLBACK);
+fetch("https://games.lucastang.dev/_meta/changelog.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(l){if(l&&l.length)render(l)}).catch(function(){});
+})();
+</script>
+</body>
+</html>
