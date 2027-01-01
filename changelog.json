@@ -1,5 +1,15 @@
 [
   {
+    "v": "3.5.5",
+    "date": "2027-01-02",
+    "title": "Username on the passkey tab",
+    "items": [
+      "The Passkey tab now has a username box too (optional).",
+      "New pictures for Run 3, Basketball Stars, Vex 5, Vex 6 and Subway Surfers, taken from the games instead of loading screens.",
+      "Removed Tetris, which needed a ROM file it did not include."
+    ]
+  },
+  {
     "v": "3.5.4",
     "date": "2027-01-01",
     "title": "Thumbnails in colour",
