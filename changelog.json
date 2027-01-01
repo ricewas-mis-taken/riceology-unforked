@@ -1,5 +1,13 @@
 [
   {
+    "v": "3.5.4",
+    "date": "2027-01-01",
+    "title": "Thumbnails in colour",
+    "items": [
+      "Game pictures were being turned grey by the launcher. They now show in full colour, online and offline."
+    ]
+  },
+  {
     "v": "3.5.3",
     "date": "2026-12-30",
     "title": "Colour thumbnails",
